@@ -28,8 +28,8 @@ from nbconvert import HTMLExporter
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT, SITE, BUILD = ROOT / "content", ROOT / "site", ROOT / "build"
 CACHE = BUILD / ".cache.json"
-SOURCE_EXT = {".ipynb", ".md", ".pdf"}   # .pdf is copied as-is and linked, not converted
-KIND_ORDER = {"lecture": 0, "notes": 1, "exercise": 2}
+SOURCE_EXT = {".ipynb", ".md", ".pdf"}   # .pdf is copied as-is and linked, not convertedKIND_ORDER = {"lecture": 0, "exercise": 0, "notes": 1}
+KIND_ORDER = {"lecture": 0, "exercise": 0, "notes": 1}
 
 # (folder inside content/, title on the site, file-name prefix that gets that label)
 SECTIONS = [
@@ -57,9 +57,26 @@ def file_hash(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
+ROMAN = {"i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"}
+ACRONYMS = {"ai", "ml", "dl", "nlp", "sql", "cnn", "rnn", "pca", "api", "gpu",
+            "cpu", "eda", "etl", "knn", "svm"}      # add your own here
+
+
 def pretty(name):
+    """'01-supervised-learning-ii' -> 'Supervised Learning II'.
+    Capitalizes each word, keeps roman numerals/acronyms upper-case, and keeps
+    punctuation you typed in the folder name (e.g. 'age-of-ai,-data-science')."""
     name = re.sub(r"^\d+[-_]*", "", name)
-    return name.replace("-", " ").replace("_", " ").strip().title()
+    out = []
+    for w in name.replace("-", " ").replace("_", " ").split():
+        core = w.rstrip(",.;:")
+        tail = w[len(core):]
+        if core.lower() in ROMAN or core.lower() in ACRONYMS:
+            core = core.upper()
+        else:
+            core = core[:1].upper() + core[1:]
+        out.append(core + tail)
+    return " ".join(out)
 
 
 def order_of(name):
@@ -160,6 +177,7 @@ def main():
                     "kind": kind,
                     "href": out.relative_to(BUILD).as_posix(),
                     "source": f"content/{key}",
+                    "newtab": is_pdf,                        # app.js opens these in a new tab
                 })
 
             assets = tdir / "assets"
