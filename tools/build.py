@@ -7,7 +7,8 @@
 #     "markdown",
 # ]
 # ///
-"""content/<topic>/*.ipynb|md|pdf  ->  build/ (HTML pages, PDFs, manifest.js, site files).
+"""content/{lectures,exercises}/<topic>/*.ipynb|md|pdf
+   ->  build/ (HTML pages, PDFs, manifest.js, site files).
 
 Run with:  uv run tools/build.py [--force]
 uv reads the dependency block above, so no requirements.txt or pip is needed.
@@ -29,6 +30,12 @@ CONTENT, SITE, BUILD = ROOT / "content", ROOT / "site", ROOT / "build"
 CACHE = BUILD / ".cache.json"
 SOURCE_EXT = {".ipynb", ".md", ".pdf"}   # .pdf is copied as-is and linked, not converted
 KIND_ORDER = {"lecture": 0, "notes": 1, "exercise": 2}
+
+# (folder inside content/, title on the site, file-name prefix that gets that label)
+SECTIONS = [
+    ("lectures", "Lectures", "lecture"),
+    ("exercises", "Exercises", "exercise"),
+]
 
 exporter = HTMLExporter(template_name="lab", theme="dark")
 
@@ -60,13 +67,10 @@ def order_of(name):
     return int(m.group(1)) if m else 9999
 
 
-def kind_of(stem):
-    s = stem.lower()
-    if s.startswith("lecture"):
-        return "lecture"
-    if s.startswith("exercise"):
-        return "exercise"
-    return "notes"
+def kind_of(stem, section_kind):
+    """Inside lectures/, `lecture*` is a Lecture; inside exercises/, `exercise*` is
+    an Exercise. Anything else in either folder is Notes."""
+    return section_kind if stem.lower().startswith(section_kind) else "notes"
 
 
 def render_ipynb(src):
@@ -100,64 +104,73 @@ def main():
     force = "--force" in sys.argv
     BUILD.mkdir(exist_ok=True)
     old = {} if force or not CACHE.exists() else json.loads(CACHE.read_text())
-    cache, topics, expected, failed = {}, [], set(), []
+    cache, sections, expected, failed = {}, [], set(), []
 
-    topic_dirs = sorted(
-        (d for d in CONTENT.iterdir()
-         if d.is_dir() and not d.name.startswith((".", "_"))),
-        key=lambda d: (order_of(d.name), d.name),
-    )
+    for folder, sec_title, sec_kind in SECTIONS:
+        sdir = CONTENT / folder
+        if not sdir.is_dir():
+            print(f"skipped content/{folder}/ (folder not found)")
+            continue
 
-    for tdir in topic_dirs:
-        items = []
-        sources = sorted(
-            f for f in tdir.glob("*") if f.is_file() and f.suffix in SOURCE_EXT
+        topics = []
+        topic_dirs = sorted(
+            (d for d in sdir.iterdir()
+             if d.is_dir() and not d.name.startswith((".", "_"))),
+            key=lambda d: (order_of(d.name), d.name),
         )
-        for src in sources:
-            rel = src.relative_to(CONTENT)
-            key = rel.as_posix()
-            is_pdf = src.suffix == ".pdf"
-            out = BUILD / "content" / (rel if is_pdf else rel.with_suffix(".html"))
-            expected.add(out)
-            digest = file_hash(src)
 
-            cached = old.get(key)
-            if cached and cached["hash"] == digest and out.exists():
-                title = cached["title"]                      # unchanged -> skip
-            else:
-                try:
-                    out.parent.mkdir(parents=True, exist_ok=True)
-                    if is_pdf:
-                        shutil.copy2(src, out)
-                        title = pretty(src.stem)
-                        if kind_of(src.stem) == "lecture":   # lecture-01.pdf = the slides
-                            title += " (Slides)"
-                    else:
-                        render = render_ipynb if src.suffix == ".ipynb" else render_md
-                        body, title = render(src)
-                        out.write_text(body, encoding="utf-8")
-                    print(f"built   {key}")
-                except Exception as e:                       # one bad file must not kill the build
-                    print(f"FAILED  {key}: {e}")
-                    failed.append(key)
-                    continue
+        for tdir in topic_dirs:
+            items = []
+            sources = sorted(
+                f for f in tdir.glob("*") if f.is_file() and f.suffix in SOURCE_EXT
+            )
+            for src in sources:
+                rel = src.relative_to(CONTENT)               # e.g. lectures/01-x/lecture-01.ipynb
+                key = rel.as_posix()
+                is_pdf = src.suffix == ".pdf"
+                kind = kind_of(src.stem, sec_kind)
+                out = BUILD / "content" / (rel if is_pdf else rel.with_suffix(".html"))
+                expected.add(out)
+                digest = file_hash(src)
 
-            cache[key] = {"hash": digest, "title": title}
-            items.append({
-                "title": title,
-                "kind": kind_of(src.stem),
-                "href": out.relative_to(BUILD).as_posix(),
-                "source": f"content/{key}",
-                "newtab": is_pdf,                            # app.js opens these in a new tab
-            })
+                cached = old.get(key)
+                if cached and cached["hash"] == digest and out.exists():
+                    title = cached["title"]                  # unchanged -> skip
+                else:
+                    try:
+                        out.parent.mkdir(parents=True, exist_ok=True)
+                        if is_pdf:
+                            shutil.copy2(src, out)
+                            title = pretty(src.stem)
+                            if kind == "lecture":            # lecture-01.pdf = the slides
+                                title += " (Slides)"
+                        else:
+                            render = render_ipynb if src.suffix == ".ipynb" else render_md
+                            body, title = render(src)
+                            out.write_text(body, encoding="utf-8")
+                        print(f"built   {key}")
+                    except Exception as e:                   # one bad file must not kill the build
+                        print(f"FAILED  {key}: {e}")
+                        failed.append(key)
+                        continue
 
-        assets = tdir / "assets"
-        if assets.is_dir():
-            shutil.copytree(assets, BUILD / "content" / tdir.name / "assets",
-                            dirs_exist_ok=True)
+                cache[key] = {"hash": digest, "title": title}
+                items.append({
+                    "title": title,
+                    "kind": kind,
+                    "href": out.relative_to(BUILD).as_posix(),
+                    "source": f"content/{key}",
+                })
 
-        items.sort(key=lambda i: (KIND_ORDER[i["kind"]], i["href"]))
-        topics.append({"id": tdir.name, "title": pretty(tdir.name), "items": items})
+            assets = tdir / "assets"
+            if assets.is_dir():
+                shutil.copytree(assets, BUILD / "content" / folder / tdir.name / "assets",
+                                dirs_exist_ok=True)
+
+            items.sort(key=lambda i: (KIND_ORDER[i["kind"]], i["href"]))
+            topics.append({"id": tdir.name, "title": pretty(tdir.name), "items": items})
+
+        sections.append({"id": folder, "title": sec_title, "topics": topics})
 
     # remove generated HTML/PDF for sources you deleted or renamed (assets/ is left alone)
     if (BUILD / "content").exists():
@@ -173,13 +186,14 @@ def main():
 
     # .js instead of .json so index.html also works when double-clicked (file://)
     (BUILD / "manifest.js").write_text(
-        "window.MANIFEST = " + json.dumps({"topics": topics}, indent=2) + ";\n",
+        "window.MANIFEST = " + json.dumps({"sections": sections}, indent=2) + ";\n",
         encoding="utf-8",
     )
     CACHE.write_text(json.dumps(cache))
 
-    total = sum(len(t["items"]) for t in topics)
-    print(f"\n{total} pages in {len(topics)} topics, {len(failed)} failed")
+    total = sum(len(t["items"]) for s in sections for t in s["topics"])
+    n_topics = sum(len(s["topics"]) for s in sections)
+    print(f"\n{total} pages in {n_topics} topics, {len(failed)} failed")
     sys.exit(1 if failed else 0)
 
 
