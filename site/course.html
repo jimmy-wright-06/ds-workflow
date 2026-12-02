@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course</title>
+  <script>
+    // set the theme before the page paints, so there is no light/dark flash
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-main">
+      <a class="back" href="../">&larr; All courses</a>
+      <h1 id="course-title">Course</h1>
+    </div>
+    <button id="theme-toggle" type="button"></button>
+  </header>
+  <p id="course-description" class="course-description"></p>
+  <input id="search" type="search" placeholder="Search topics, lectures, exercises, labs and exams...">
+  <main id="topics"></main>
+  <script src="manifest.js"></script>
+  <script src="theme.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
