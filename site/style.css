@@ -6,6 +6,8 @@
   --link: #1d4ed8;
   --lecture: #1d4ed8;
   --exercise: #b45309;
+  --lab: #0f766e;
+  --exam: #b91c1c;
 }
 
 :root[data-theme="dark"] {
@@ -16,6 +18,8 @@
   --link: #6cb6ff;
   --lecture: #6cb6ff;
   --exercise: #f0a04b;
+  --lab: #5eead4;
+  --exam: #fca5a5;
 }
 
 body {
@@ -30,15 +34,38 @@ body {
 header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
+  gap: 1rem;
   margin-bottom: 1rem;
+}
+
+.header-main {
+  min-width: 0;
 }
 
 header h1 {
   margin: 0;
 }
 
+.back {
+  display: inline-block;
+  margin-bottom: .25rem;
+  font-size: .8rem;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.back:hover {
+  color: var(--link);
+}
+
+.course-description {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
 #theme-toggle {
+  flex: none;
   padding: .35rem .8rem;
   font-size: .85rem;
   cursor: pointer;
@@ -98,6 +125,8 @@ li {
 
 .tag.exercise { color: var(--exercise); }
 .tag.lecture  { color: var(--lecture); }
+.tag.lab      { color: var(--lab); }
+.tag.exam     { color: var(--exam); }
 
 .badge {
   margin-left: .5rem;
@@ -105,5 +134,42 @@ li {
   padding: 0 .35rem;
   border: 1px solid var(--border);
   border-radius: 4px;
+  color: var(--muted);
+}
+
+.course-grid {
+  display: grid;
+  gap: .75rem;
+}
+
+.course-card {
+  display: block;
+  padding: 1rem;
+  color: var(--fg);
+  text-decoration: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.course-card:hover {
+  border-color: var(--link);
+}
+
+.course-card h2 {
+  margin: 0 0 .25rem;
+  font-size: 1.15rem;
+}
+
+.course-card p {
+  margin: 0 0 .5rem;
+  color: var(--muted);
+}
+
+.course-meta {
+  font-size: .8rem;
+  color: var(--muted);
+}
+
+.empty {
   color: var(--muted);
 }

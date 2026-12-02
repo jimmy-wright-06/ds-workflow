@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Data Science</title>
+  <title>Courses</title>
   <script>
     // set the theme before the page paints, so there is no light/dark flash
     (function () {
@@ -17,12 +17,16 @@
 </head>
 <body>
   <header>
-    <h1>Data Science</h1>
+    <div class="header-main">
+      <h1>Courses</h1>
+    </div>
     <button id="theme-toggle" type="button"></button>
   </header>
-  <input id="search" type="search" placeholder="Search topics and exercises...">
-  <main id="topics"></main>
-  <script src="manifest.js"></script>
-  <script src="app.js"></script>
+  <p class="course-description">Study notes, lectures, exercises, labs and exams.</p>
+  <input id="search" type="search" placeholder="Search courses...">
+  <main id="courses" class="course-grid"></main>
+  <script src="courses.js"></script>
+  <script src="theme.js"></script>
+  <script src="landing.js"></script>
 </body>
 </html>

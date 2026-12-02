@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found</title>
+  <script>
+    // Old Data Science links lived at /content/...; they now live at
+    // /data-science/content/... Redirect them before the page paints.
+    (function () {
+      var path = location.pathname;
+      var marker = "/content/";
+      var i = path.indexOf(marker);
+      if (i !== -1) {
+        location.replace(path.slice(0, i) + "/data-science" + path.slice(i));
+      }
+    })();
+  </script>
+  <style>
+    body {
+      max-width: 760px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      font-family: system-ui, sans-serif;
+      line-height: 1.6;
+      background: #111;
+      color: #e6e6e6;
+    }
+    a { color: #6cb6ff; }
+  </style>
+</head>
+<body>
+  <h1>Page not found</h1>
+  <p><a id="home" href="/">Go to the course list</a></p>
+  <script>
+    // A custom 404 can be served from a deep path, so compute the site root
+    // instead of using a relative link.
+    (function () {
+      var path = location.pathname;
+      var marker = "/content/";
+      var i = path.indexOf(marker);
+      var base = i === -1 ? path.replace(/[^/]*$/, "") : path.slice(0, i + 1);
+      var link = document.getElementById("home");
+      if (link) link.href = base;
+    })();
+  </script>
+</body>
+</html>

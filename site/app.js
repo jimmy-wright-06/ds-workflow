@@ -2,6 +2,17 @@ const data = window.MANIFEST;
 const root = document.getElementById("topics");
 const search = document.getElementById("search");
 
+const course = data.course || { title: "Course", description: "" };
+document.title = course.title;
+document.getElementById("course-title").textContent = course.title;
+
+const description = document.getElementById("course-description");
+if (course.description) {
+  description.textContent = course.description;
+} else {
+  description.hidden = true;
+}
+
 function render(query = "") {
   const q = query.toLowerCase();
   root.innerHTML = "";
@@ -52,20 +63,3 @@ function render(query = "") {
 
 search.addEventListener("input", e => render(e.target.value));
 render();
-
-// light / dark toggle: shows "Dark" while in light mode, "Bright" while in dark mode
-const toggle = document.getElementById("theme-toggle");
-const html = document.documentElement;
-
-function setLabel() {
-  toggle.textContent = html.getAttribute("data-theme") === "dark" ? "Bright" : "Dark";
-}
-
-toggle.addEventListener("click", () => {
-  const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  html.setAttribute("data-theme", next);
-  try { localStorage.setItem("theme", next); } catch (e) {}
-  setLabel();
-});
-
-setLabel();
