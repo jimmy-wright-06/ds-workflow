@@ -13,6 +13,12 @@ letters, digits and hyphens). Inside it, `lectures/` and `exercises/` are the
 standard folders; `labs/` and `exams/` are optional and only appear when the
 folder exists.
 
+Any other folder inside the course is treated as an extra section. Extra
+sections are always listed after `lectures/`, `exercises/`, `labs/` and `exams/`
+even if their name starts with a number (for example `macedonian-lectures/`).
+Topic folders inside a section are ordered by their numeric prefix, so new
+topics without a number are appended at the end.
+
 ```
 content/
 ├── data-science/

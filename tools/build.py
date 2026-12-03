@@ -7,9 +7,13 @@
 #     "markdown",
 # ]
 # ///
-"""content/<course>/{lectures,exercises,labs,exams}/<topic>/*.ipynb|md|pdf
+"""content/<course>/<section>/<topic>/*.ipynb|md|pdf
    ->  build/<course>/ (HTML pages, PDFs, manifest.js)
    ->  build/index.html and build/courses.js (course picker).
+
+The standard sections are lectures/, exercises/, labs/ and exams/ (in that
+order). Any other folder inside a course is treated as an extra section and is
+always appended after the standard ones, even if its name starts with a number.
 
 Run with:  uv run tools/build.py [--force] [--clean] [--course SLUG]
 uv reads the dependency block above, so no requirements.txt or pip is needed.
@@ -27,6 +31,11 @@ from pathlib import Path
 import markdown
 import nbformat
 from nbconvert import HTMLExporter
+
+# File names may contain non-ASCII characters (e.g. Cyrillic); keep printing
+# them from crashing the build on consoles with a legacy code page.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT, SITE, BUILD = ROOT / "content", ROOT / "site", ROOT / "build"
@@ -96,6 +105,31 @@ def kind_of(stem, section_kind):
     """Inside lectures/, `lecture*` is a Lecture; inside labs/, `lab*` is a Lab.
     Anything else in any folder is Notes."""
     return section_kind if stem.lower().startswith(section_kind) else "notes"
+
+
+def section_kind_of(folder):
+    """Label files in a custom section from the folder name when possible."""
+    name = folder.lower()
+    for kind in ("lecture", "exercise", "lab", "exam"):
+        if name.startswith(kind):
+            return kind
+    return "notes"
+
+
+def discover_sections(cdir):
+    """Standard sections first, then every other folder (always at the end)."""
+    known = {folder for folder, _, _ in SECTIONS}
+    ordered = list(SECTIONS)
+
+    extra = sorted(
+        (d for d in cdir.iterdir()
+         if d.is_dir() and not d.name.startswith((".", "_")) and d.name not in known),
+        key=lambda d: (order_of(d.name), d.name.lower()),
+    )
+    for d in extra:
+        ordered.append((d.name, pretty(d.name), section_kind_of(d.name)))
+
+    return ordered
 
 
 def render_ipynb(src):
@@ -202,7 +236,7 @@ def build_course(course, old_cache, force):
 
     cache, sections, expected, failed = {}, [], set(), []
 
-    for folder, sec_title, sec_kind in SECTIONS:
+    for folder, sec_title, sec_kind in discover_sections(cdir):
         sdir = cdir / folder
         if not sdir.is_dir():                       # optional folders stay hidden
             continue
