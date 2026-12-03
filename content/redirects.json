@@ -1,0 +1,325 @@
+{
+  "items": {
+    "data-science/exercises/01-data-gathering-and-exploratory-data-analysis/exercise-01.ipynb": {
+      "hash": "b48cb49ea6712c680d80427780174aa90119a87088c3ffc11c52c5f438a91ddc",
+      "href": "content/exercises/01-data-gathering-and-exploratory-data-analysis/exercise-01.html",
+      "section": "exercises",
+      "stem": "exercise-01",
+      "title": "Exercise 1: Data Gathering and Exploratory Analysis",
+      "topic": "01-data-gathering-and-exploratory-data-analysis"
+    },
+    "data-science/exercises/02-statistical-inference/exercise-02.ipynb": {
+      "hash": "5d619c17b146ee923b070bae78ca99d5b9fd31d038daed806685bb6ba76aa8ff",
+      "href": "content/exercises/02-statistical-inference/exercise-02.html",
+      "section": "exercises",
+      "stem": "exercise-02",
+      "title": "Exercise 2: Statistical Inference",
+      "topic": "02-statistical-inference"
+    },
+    "data-science/exercises/03-data-preparation/exercise-03.ipynb": {
+      "hash": "43abcf6ddede7ab00bf91e7df4d6e5c0c1394b0706d18491c15e75eaad8112a1",
+      "href": "content/exercises/03-data-preparation/exercise-03.html",
+      "section": "exercises",
+      "stem": "exercise-03",
+      "title": "Exercise 3: Data Preparation",
+      "topic": "03-data-preparation"
+    },
+    "data-science/exercises/04-regression,-regularization-and-baselines/exercise-04.ipynb": {
+      "hash": "85581307825c90145ccdfe1bea0cd32379fc0ba3526788f1724350fc68fb39d7",
+      "href": "content/exercises/04-regression,-regularization-and-baselines/exercise-04.html",
+      "section": "exercises",
+      "stem": "exercise-04",
+      "title": "Exercise 4: Regression, Regularization, and Baselines",
+      "topic": "04-regression,-regularization-and-baselines"
+    },
+    "data-science/exercises/05-classification,-evaluation-and-pipelines/exercise-05-A.ipynb": {
+      "hash": "b29b094cce3babc60771356b3430a78f032b37364efdfa29a98da32d1e6f9773",
+      "href": "content/exercises/05-classification,-evaluation-and-pipelines/exercise-05-A.html",
+      "section": "exercises",
+      "stem": "exercise-05-A",
+      "title": "Exercise 5: Classification, Evaluation, and Pipelines",
+      "topic": "05-classification,-evaluation-and-pipelines"
+    },
+    "data-science/exercises/05-classification,-evaluation-and-pipelines/exercise-05-B.ipynb": {
+      "hash": "71db95bfdc19777481bb604898ff6f44e6e2c68b2dd1a9103a7d3eb8eda52327",
+      "href": "content/exercises/05-classification,-evaluation-and-pipelines/exercise-05-B.html",
+      "section": "exercises",
+      "stem": "exercise-05-B",
+      "title": "Exercise 5: Classification, Evaluation, and Pipelines (Expanded)",
+      "topic": "05-classification,-evaluation-and-pipelines"
+    },
+    "data-science/labs/01-laboratory-exercise-1-Data-gathering,-Exploratory-Analysis-and-Statistic/lab-1-notebook.ipynb": {
+      "hash": "c75b935948598a95c95169d5e4bf0c9c9b658b0aab7f5354ce2d8f3dfd2e3e2f",
+      "href": "content/labs/01-laboratory-exercise-1-Data-gathering,-Exploratory-Analysis-and-Statistic/lab-1-notebook.html",
+      "section": "labs",
+      "stem": "lab-1-notebook",
+      "title": "Laboratory Exercise 1: Food Delivery",
+      "topic": "01-laboratory-exercise-1-Data-gathering,-Exploratory-Analysis-and-Statistic"
+    },
+    "data-science/labs/02-laboratory-exercise-2-data-preparation/lab-2-notebook.ipynb": {
+      "hash": "3ac55b27b0e60929d03fff528afd5861170ef53d85ffb1d005df550e1a2c01b6",
+      "href": "content/labs/02-laboratory-exercise-2-data-preparation/lab-2-notebook.html",
+      "section": "labs",
+      "stem": "lab-2-notebook",
+      "title": "Laboratory Exercise 2: Hotel Bookings",
+      "topic": "02-laboratory-exercise-2-data-preparation"
+    },
+    "data-science/lectures/01-data-science-in-the-age-of-ai.-data-science-process/lecture-01-data-science-in-the-age-of-ai.-data-science-process.pdf": {
+      "hash": "1ff74a26b48ca36385cc683a7ac4195622961479ee84ab31cb3b595284789064",
+      "href": "content/lectures/01-data-science-in-the-age-of-ai.-data-science-process/lecture-01-data-science-in-the-age-of-ai.-data-science-process.pdf",
+      "section": "lectures",
+      "stem": "lecture-01-data-science-in-the-age-of-ai.-data-science-process",
+      "title": "Lecture 01 Data Science In The Age Of AI. Data Science Process (Slides)",
+      "topic": "01-data-science-in-the-age-of-ai.-data-science-process"
+    },
+    "data-science/lectures/02-acquiring,-storing-and-preparing-data/lecture-02-Acquiring,-Storing-and-Preparing-Data.pdf": {
+      "hash": "79ab3bf82f5ebda555701b5e41c0ab604a85d05b8192e47b590881fca9ffb7c9",
+      "href": "content/lectures/02-acquiring,-storing-and-preparing-data/lecture-02-Acquiring,-Storing-and-Preparing-Data.pdf",
+      "section": "lectures",
+      "stem": "lecture-02-Acquiring,-Storing-and-Preparing-Data",
+      "title": "Lecture 02 Acquiring, Storing And Preparing Data (Slides)",
+      "topic": "02-acquiring,-storing-and-preparing-data"
+    },
+    "data-science/lectures/03-exploratory-analysis-statistics-and-inference/lecture-03-Exploratory-Analysis-Statistics-and-Inference-final.pdf": {
+      "hash": "c52a6e647545f26a0a630a9456f07d3486b5d9a8b3c9fc524f2ca5b16e360f77",
+      "href": "content/lectures/03-exploratory-analysis-statistics-and-inference/lecture-03-Exploratory-Analysis-Statistics-and-Inference-final.pdf",
+      "section": "lectures",
+      "stem": "lecture-03-Exploratory-Analysis-Statistics-and-Inference-final",
+      "title": "Lecture 03 Exploratory Analysis Statistics And Inference Final (Slides)",
+      "topic": "03-exploratory-analysis-statistics-and-inference"
+    },
+    "data-science/lectures/04-supervised-learning-i.-Regression/lecture-04-Supervised-Learning-I.-Regression.pdf": {
+      "hash": "b6dc41d25f9029f7cdc0508f40293da16ce62bb8c16bfddec0a4ddf92736bf37",
+      "href": "content/lectures/04-supervised-learning-i.-Regression/lecture-04-Supervised-Learning-I.-Regression.pdf",
+      "section": "lectures",
+      "stem": "lecture-04-Supervised-Learning-I.-Regression",
+      "title": "Lecture 04 Supervised Learning I. Regression (Slides)",
+      "topic": "04-supervised-learning-i.-Regression"
+    },
+    "data-science/lectures/05-supervised-learning-II.-Classification,-Trees-and-Ensembles/lecture-05-Supervised-Learning-II.-Classification,-Trees-and-Ensembles.pdf": {
+      "hash": "fc356c0e1f408a519dd2e300368fd1bd9bfc3879629b64e0218d8c068242421e",
+      "href": "content/lectures/05-supervised-learning-II.-Classification,-Trees-and-Ensembles/lecture-05-Supervised-Learning-II.-Classification,-Trees-and-Ensembles.pdf",
+      "section": "lectures",
+      "stem": "lecture-05-Supervised-Learning-II.-Classification,-Trees-and-Ensembles",
+      "title": "Lecture 05 Supervised Learning II. Classification, Trees And Ensembles (Slides)",
+      "topic": "05-supervised-learning-II.-Classification,-Trees-and-Ensembles"
+    },
+    "databases/lectures/01-ER-model/diagram-er-model-from-lecture-(company).pdf": {
+      "hash": "63e00a6653c4e820d37d10ecf525cec555ecd0e8efc3d9889cadae4762962052",
+      "href": "content/lectures/01-ER-model/diagram-er-model-from-lecture-(company).pdf",
+      "section": "lectures",
+      "stem": "diagram-er-model-from-lecture-(company)",
+      "title": "Diagram Er Model From Lecture (company)",
+      "topic": "01-ER-model"
+    },
+    "databases/lectures/01-ER-model/diagram-er-model-from-lecture-(finkieats).pdf": {
+      "hash": "4c2c16d61705ecd70730b180b5b6f34ba4d59c2b3db546c26854c923c3bf46df",
+      "href": "content/lectures/01-ER-model/diagram-er-model-from-lecture-(finkieats).pdf",
+      "section": "lectures",
+      "stem": "diagram-er-model-from-lecture-(finkieats)",
+      "title": "Diagram Er Model From Lecture (finkieats)",
+      "topic": "01-ER-model"
+    },
+    "databases/lectures/01-ER-model/er-model-examples-from-lectures-sql.md": {
+      "hash": "ae2967ce5e5aca23bfce5030dae651b072a34e05f984b401f725a672c99255a5",
+      "href": "content/lectures/01-ER-model/er-model-examples-from-lectures-sql.html",
+      "section": "lectures",
+      "stem": "er-model-examples-from-lectures-sql",
+      "title": "ER Model - Company",
+      "topic": "01-ER-model"
+    },
+    "databases/lectures/01-ER-model/lecture-01-ER-model-(EN).pdf": {
+      "hash": "bfd1b354655a984af0cb76d1234ff5de15b73a8429f5b377affab99454db3dbc",
+      "href": "content/lectures/01-ER-model/lecture-01-ER-model-(EN).pdf",
+      "section": "lectures",
+      "stem": "lecture-01-ER-model-(EN)",
+      "title": "Lecture 01 ER Model (EN) (Slides)",
+      "topic": "01-ER-model"
+    },
+    "databases/lectures/02-EER-model/lecture-02-EER-modeling-pattern-(EN).pdf": {
+      "hash": "8c05c465c3775526a96ef13840e878e32ac45d1b0d16b62a35474ff9054d0ff1",
+      "href": "content/lectures/02-EER-model/lecture-02-EER-modeling-pattern-(EN).pdf",
+      "section": "lectures",
+      "stem": "lecture-02-EER-modeling-pattern-(EN)",
+      "title": "Lecture 02 EER Modeling Pattern (EN) (Slides)",
+      "topic": "02-EER-model"
+    },
+    "databases/lectures/02-EER-model/modeling-patterns-example-from-lectures-sql.md": {
+      "hash": "329f20fd7193920f3da1a740278ada03fd2fceedfc83802e3e738c16ee2eb439",
+      "href": "content/lectures/02-EER-model/modeling-patterns-example-from-lectures-sql.html",
+      "section": "lectures",
+      "stem": "modeling-patterns-example-from-lectures-sql",
+      "title": "Modeling Patterns - SQL Examples",
+      "topic": "02-EER-model"
+    },
+    "databases/lectures/03-Relational-Model/lecture-03-relational-model-(EN).pdf": {
+      "hash": "354ee32cbe975d4352743b2ae504d7c31d6ee1ccda43b4b6d0113420f38fdbe8",
+      "href": "content/lectures/03-Relational-Model/lecture-03-relational-model-(EN).pdf",
+      "section": "lectures",
+      "stem": "lecture-03-relational-model-(EN)",
+      "title": "Lecture 03 Relational Model (EN) (Slides)",
+      "topic": "03-Relational-Model"
+    },
+    "databases/lectures/03-Relational-Model/relational-model-examples-from-lectures-sql.md": {
+      "hash": "148ad007105fb7370746eca402f0d42cd5e1da9b206a3b9adcc58d859e0510e8",
+      "href": "content/lectures/03-Relational-Model/relational-model-examples-from-lectures-sql.html",
+      "section": "lectures",
+      "stem": "relational-model-examples-from-lectures-sql",
+      "title": "Relational Model - SQL Examples",
+      "topic": "03-Relational-Model"
+    },
+    "databases/lectures/04-Normalization/lecture-04-normalization-(en).pdf": {
+      "hash": "3b09745351cadf6e63e7172e8495c89794aac34e9dc5b8e0e52d6106fe24235d",
+      "href": "content/lectures/04-Normalization/lecture-04-normalization-(en).pdf",
+      "section": "lectures",
+      "stem": "lecture-04-normalization-(en)",
+      "title": "Lecture 04 Normalization (en) (Slides)",
+      "topic": "04-Normalization"
+    },
+    "databases/lectures/04-Normalization/normalization-examples-from-lectures-sql.md": {
+      "hash": "2777e1492b785be12e2826dbeb95688562c9aa8b2dd593d562e1dc30bfdd116a",
+      "href": "content/lectures/04-Normalization/normalization-examples-from-lectures-sql.html",
+      "section": "lectures",
+      "stem": "normalization-examples-from-lectures-sql",
+      "title": "Normalization - SQL Examples",
+      "topic": "04-Normalization"
+    },
+    "databases/lectures/05-Relational-Algebra-1/lecture-05-relational-algebra-1-(en).pdf": {
+      "hash": "91b9809ccf576907a1f8ba4aa816f1c82a94f9ed3cb1f58f64ef79fb80286b85",
+      "href": "content/lectures/05-Relational-Algebra-1/lecture-05-relational-algebra-1-(en).pdf",
+      "section": "lectures",
+      "stem": "lecture-05-relational-algebra-1-(en)",
+      "title": "Lecture 05 Relational Algebra 1 (en) (Slides)",
+      "topic": "05-Relational-Algebra-1"
+    },
+    "databases/lectures/05-Relational-Algebra-1/relational-algebra-1-examples-from-lectures-sql.md": {
+      "hash": "3be765275c643d726262427dc942ad724ed1ea083e0de84ae6b2c0f8a30f702f",
+      "href": "content/lectures/05-Relational-Algebra-1/relational-algebra-1-examples-from-lectures-sql.html",
+      "section": "lectures",
+      "stem": "relational-algebra-1-examples-from-lectures-sql",
+      "title": "Relational Algebra 1 - SQL Examples",
+      "topic": "05-Relational-Algebra-1"
+    },
+    "databases/lectures/06-Relational-Algebra-2/lecture-06-relational-algebra-2-(EN).pdf": {
+      "hash": "30e2b475f9b18ec67b4c4e376ba25a9fe16babb20451becb1bc4b1218f3eb581",
+      "href": "content/lectures/06-Relational-Algebra-2/lecture-06-relational-algebra-2-(EN).pdf",
+      "section": "lectures",
+      "stem": "lecture-06-relational-algebra-2-(EN)",
+      "title": "Lecture 06 Relational Algebra 2 (EN) (Slides)",
+      "topic": "06-Relational-Algebra-2"
+    },
+    "databases/lectures/06-Relational-Algebra-2/relational-algebra-2-examples-from-lectures-sql.md": {
+      "hash": "f28c044396d17d95ac86c6932ecb60a41612c1cac4aca87aec2d246e2e6bf420",
+      "href": "content/lectures/06-Relational-Algebra-2/relational-algebra-2-examples-from-lectures-sql.html",
+      "section": "lectures",
+      "stem": "relational-algebra-2-examples-from-lectures-sql",
+      "title": "Relational Algebra 2 - SQL Examples",
+      "topic": "06-Relational-Algebra-2"
+    },
+    "databases/lectures/08-SQL-DDL/lecture-08-SQL-DDL-queries-(EN).pdf": {
+      "hash": "d47bb0bdc8e24bd4112ad63161fc08d049860b6482ec77f912b9fc17f925b237",
+      "href": "content/lectures/08-SQL-DDL/lecture-08-SQL-DDL-queries-(EN).pdf",
+      "section": "lectures",
+      "stem": "lecture-08-SQL-DDL-queries-(EN)",
+      "title": "Lecture 08 SQL DDL Queries (EN) (Slides)",
+      "topic": "08-SQL-DDL"
+    },
+    "databases/lectures/08-SQL-DDL/sql-ddl-queries-examples-from-lectures-sql.md": {
+      "hash": "2d39e91497b70123d27ef83e49bb5a29d815fe8c00da8de38cba52701e135a40",
+      "href": "content/lectures/08-SQL-DDL/sql-ddl-queries-examples-from-lectures-sql.html",
+      "section": "lectures",
+      "stem": "sql-ddl-queries-examples-from-lectures-sql",
+      "title": "SQL Ddl Queries Examples From Lectures SQL",
+      "topic": "08-SQL-DDL"
+    },
+    "databases/lectures/09-SQL-Aggregation-,Subqueries/lecture-09-SQL-aggregation-subqueries-(EN).pdf": {
+      "hash": "1a958e7929b5cc7f3bde978c1febed99b1bbee8092213959f8a5db268c4f8acb",
+      "href": "content/lectures/09-SQL-Aggregation-,Subqueries/lecture-09-SQL-aggregation-subqueries-(EN).pdf",
+      "section": "lectures",
+      "stem": "lecture-09-SQL-aggregation-subqueries-(EN)",
+      "title": "Lecture 09 SQL Aggregation Subqueries (EN) (Slides)",
+      "topic": "09-SQL-Aggregation-,Subqueries"
+    },
+    "databases/lectures/09-SQL-Aggregation-,Subqueries/sql-aggregation-subsqueries-examples-from-lectures-sql.md": {
+      "hash": "6a50c90cc40791ea4d8bf4da53f814bf2aad52621c12bee7552c8046caae3aa6",
+      "href": "content/lectures/09-SQL-Aggregation-,Subqueries/sql-aggregation-subsqueries-examples-from-lectures-sql.html",
+      "section": "lectures",
+      "stem": "sql-aggregation-subsqueries-examples-from-lectures-sql",
+      "title": "SQL Aggregation, Subqueries - SQL Examples",
+      "topic": "09-SQL-Aggregation-,Subqueries"
+    },
+    "databases/lectures/10-SQL-DML-,Views/lecture10-SQL-DML-views-(MK).pdf": {
+      "hash": "846d18ac0b43d4b8285bba54d33d1a3cf7d07c22a956df91de608903754d202a",
+      "href": "content/lectures/10-SQL-DML-,Views/lecture10-SQL-DML-views-(MK).pdf",
+      "section": "lectures",
+      "stem": "lecture10-SQL-DML-views-(MK)",
+      "title": "Lecture10 SQL DML Views (MK) (Slides)",
+      "topic": "10-SQL-DML-,Views"
+    },
+    "databases/lectures/10-SQL-DML-,Views/sql-dml-views-examples-from-lectures-sql.md": {
+      "hash": "6983dcefc42e27e758d4ca87c08e73c32da9a237c641af485bf635249241c7c5",
+      "href": "content/lectures/10-SQL-DML-,Views/sql-dml-views-examples-from-lectures-sql.html",
+      "section": "lectures",
+      "stem": "sql-dml-views-examples-from-lectures-sql",
+      "title": "SQL DML, Views - SQL Examples",
+      "topic": "10-SQL-DML-,Views"
+    },
+    "databases/macedonian-lectures/macedonian-lectures/01-ER-Model-na-realniot-svet.pdf": {
+      "hash": "b2a165e9dc5ca52471516b2335bd679c1c6c97b2657aa9795d3f9e50e13e89ce",
+      "href": "content/macedonian-lectures/macedonian-lectures/01-ER-Model-na-realniot-svet.pdf",
+      "section": "macedonian-lectures",
+      "stem": "01-ER-Model-na-realniot-svet",
+      "title": "ER Model Na Realniot Svet",
+      "topic": "macedonian-lectures"
+    },
+    "databases/macedonian-lectures/macedonian-lectures/02-EER-Model-na-realniot-svet.pdf": {
+      "hash": "bd343c240ca57ec1a6ce190fad76734d606f7e81435ba1ba66322e890fee78de",
+      "href": "content/macedonian-lectures/macedonian-lectures/02-EER-Model-na-realniot-svet.pdf",
+      "section": "macedonian-lectures",
+      "stem": "02-EER-Model-na-realniot-svet",
+      "title": "EER Model Na Realniot Svet",
+      "topic": "macedonian-lectures"
+    },
+    "databases/macedonian-lectures/macedonian-lectures/03-Relaciski-podatochen-model.pdf": {
+      "hash": "fa11622a97cf5711673b56c883ab6e38d7e4fb0c6768c448ec6c86c15d9d0e57",
+      "href": "content/macedonian-lectures/macedonian-lectures/03-Relaciski-podatochen-model.pdf",
+      "section": "macedonian-lectures",
+      "stem": "03-Relaciski-podatochen-model",
+      "title": "Relaciski Podatochen Model",
+      "topic": "macedonian-lectures"
+    },
+    "databases/macedonian-lectures/macedonian-lectures/04_05-Relaciona-algebra.pdf": {
+      "hash": "54cc0d3c208024f5a68479f159f1b85ffe3510ec5ddde3d886a0ba7aab51e676",
+      "href": "content/macedonian-lectures/macedonian-lectures/04_05-Relaciona-algebra.pdf",
+      "section": "macedonian-lectures",
+      "stem": "04_05-Relaciona-algebra",
+      "title": "05 Relaciona Algebra",
+      "topic": "macedonian-lectures"
+    },
+    "databases/macedonian-lectures/macedonian-lectures/06-Funkcionalni-Zavisnosti-i-Normalizacija.pdf": {
+      "hash": "73e7bd5020c43d9da769e6631e8d22d23c9d2e7caad7125f8c4ca16bd2794e8c",
+      "href": "content/macedonian-lectures/macedonian-lectures/06-Funkcionalni-Zavisnosti-i-Normalizacija.pdf",
+      "section": "macedonian-lectures",
+      "stem": "06-Funkcionalni-Zavisnosti-i-Normalizacija",
+      "title": "Funkcionalni Zavisnosti I Normalizacija",
+      "topic": "macedonian-lectures"
+    },
+    "databases/macedonian-lectures/macedonian-lectures/07-DDL.pdf": {
+      "hash": "16966becb9ec92eed7174f9789f2aa612e9b594a6c40f3d94f8f6bf4986be169",
+      "href": "content/macedonian-lectures/macedonian-lectures/07-DDL.pdf",
+      "section": "macedonian-lectures",
+      "stem": "07-DDL",
+      "title": "DDL",
+      "topic": "macedonian-lectures"
+    },
+    "databases/macedonian-lectures/macedonian-lectures/08_09_10-DML-и-Напреден-SQL.pdf": {
+      "hash": "eea0abe5845fab8e15b1c29891690c1cad7974dc9d61406fe2dc72c292a65564",
+      "href": "content/macedonian-lectures/macedonian-lectures/08_09_10-DML-и-Напреден-SQL.pdf",
+      "section": "macedonian-lectures",
+      "stem": "08_09_10-DML-и-Напреден-SQL",
+      "title": "09 10 DML И Напреден SQL",
+      "topic": "macedonian-lectures"
+    }
+  },
+  "redirects": {}
+}

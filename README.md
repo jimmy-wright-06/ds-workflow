@@ -42,6 +42,21 @@ content/
 Use the same topic name in the folders of one course so they line up on that
 course's site.
 
+### Renaming files and folders
+
+You can rename files, topic folders (and move a file between sections) without
+breaking existing links. The build remembers where each file used to live in
+`content/redirects.json` and writes a redirect from the old URL to the new one.
+PDFs are copied to their old URL because a static host cannot redirect a `.pdf`
+file.
+
+`content/redirects.json` is generated, but it must be committed: CI rebuilds the
+site from scratch, and this file is what tells it about past names. Run a build
+after moving things and commit the changed file with the rest of your changes.
+
+Only the course folder name (which is also the URL slug) is still fixed; see
+[Course metadata](#course-metadata).
+
 ### Course metadata
 
 Add a `course.toml` to the course folder:
@@ -55,7 +70,8 @@ order = 1
 `order` controls the position on the course picker. If `course.toml` is missing,
 the folder name is used as the title.
 
-Do not rename a course folder after publishing, since its URL would change.
+Do not rename a course folder after publishing, since its URL would change and
+redirects only cover files and folders inside a course.
 
 ### Naming
 
@@ -113,6 +129,8 @@ when you no longer need it.
 ## Rules
 
 - Edit only `content/`. `build/` is generated and safe to delete.
-- Do not rename a course or topic folder after publishing, since links to it would change.
+- Renaming files and topic folders is safe; run a build and commit the updated
+  `content/redirects.json` so old links keep redirecting.
+- Do not rename a course folder after publishing, since its URL is the slug.
 - Keep big datasets out of git (`content/<course>/<section>/<topic>/data/` is gitignored).
 - If the build prints `FAILED`, open that notebook, Restart & Run All, save, and build again.
